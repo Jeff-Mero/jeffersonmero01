@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SuperFácil 2.0</title><style>
+:root{--v:#15803D;--o:#123326;--c:#DCFCE7;--a:#F59E0B;--f:#F8FAFC;--t:#1F2937}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit;border-radius:10px;border:1px solid #cbd5e1;padding:.5rem .8rem;background:#fff;color:inherit}
+button{cursor:pointer;transition:transform .15s}button:hover{transform:translateY(-1px)}:focus-visible{outline:3px solid var(--a)}
+header{position:sticky;top:0;z-index:2;background:var(--o);color:#fff;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:.7rem 4vw}
+.logo{display:flex;gap:.5rem;align-items:center;font-weight:800;font-size:1.3rem;background:none;border:0;color:#fff}
+nav{display:flex;gap:.3rem;overflow-x:auto;max-width:100%}nav button{background:none;border:0;color:#fff;white-space:nowrap}nav button.on{background:var(--a);color:var(--o);font-weight:700}
+.aviso{margin:0;background:#FEF3C7;padding:.4rem 4vw;font-size:.85rem;text-align:center}
+main{max-width:1100px;margin:auto;padding:1.5rem 4vw 3rem}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 1rem;letter-spacing:-.03em}h2{margin:1.8rem 0 .8rem}
+.hero{background:var(--o);color:#fff;border-radius:24px;padding:clamp(1.5rem,5vw,3.5rem);display:grid;grid-template-columns:3fr 2fr;gap:2rem;align-items:center}
+.ticket{background:#fff;color:var(--t);border-radius:8px;padding:1.2rem;border-bottom:8px dashed var(--a);transform:rotate(2deg)}
+.fila{display:flex;justify-content:space-between;gap:.8rem;align-items:center;flex-wrap:wrap}
+.primary{background:var(--v);border-color:var(--v);color:#fff;font-weight:700}.hero .primary{background:var(--a);border-color:var(--a);color:var(--o)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:1rem}.card h3{margin:.5rem 0 0;font-size:1rem}.card small{display:block;color:#64748b}
+.img{font-size:3.5rem;text-align:center;background:var(--c);border-radius:12px}.precio{font-size:1.3rem;font-weight:800;margin:.4rem 0}
+.wrap{overflow-x:auto;background:#fff;border-radius:16px;border:1px solid #e2e8f0}table{width:100%;border-collapse:collapse}th,td{padding:.7rem;text-align:left;border-bottom:1px solid #e2e8f0}
+.best{background:var(--c);font-weight:700;color:var(--o)}.bar{height:14px;background:var(--v);border-radius:9px}.track{background:#e2e8f0;border-radius:9px;margin:.3rem 0 1rem}
+.win{background:var(--c);border-radius:16px;padding:1.2rem;font-size:1.15rem}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--o);color:#fff;padding:.7rem 1.2rem;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .3s}#toast.show{opacity:1}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:.6rem}.card{padding:.7rem}}
+
+/* Vista de app móvil */
+body{background:#0b1f17;display:grid;place-items:center;min-height:100vh}
+.phone{width:min(400px,100vw);height:min(850px,calc(100vh - 24px));height:min(850px,calc(100dvh - 24px));display:flex;flex-direction:column;background:var(--f);border:10px solid #111827;border-radius:44px;overflow:hidden;position:relative}
+header{position:static;justify-content:center;padding:.8rem}.aviso{font-size:.68rem;padding:.3rem .8rem}
+main{flex:1;min-height:0;overflow-y:auto;width:100%;margin:0;padding:1rem}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#fff;border-top:1px solid #e2e8f0;padding:.3rem;overflow:visible}
+nav button{color:var(--t);font-size:.72rem;padding:.3rem 0}nav button span{display:block;font-size:1.3rem}nav button.on{background:var(--c);color:var(--o)}
+h1{font-size:2rem}h2{font-size:1.2rem;margin:1.2rem 0 .6rem}
+.hero{grid-template-columns:1fr;padding:1.2rem;gap:1.2rem}.hero input{width:100%}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.card{padding:.7rem}.grid .card button{width:100%;padding:.4rem;font-size:.85rem}
+select{max-width:100%}th,td{padding:.4rem;font-size:.78rem}td button{padding:.2rem .45rem}
+.menu button{display:block;width:100%;text-align:left;padding:1rem;margin-bottom:.6rem}
+#toast{position:absolute;bottom:5rem;width:max-content;max-width:90%}
+@media(max-width:500px){body{display:block}.phone{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0}}
+
+.moto{transform:translate(40px,190px)}.moto.e2{transform:translate(160px,120px);animation:tramo2 2.5s ease-in-out}.moto.e3{transform:translate(270px,50px);animation:tramo3 2.5s ease-in-out}
+@keyframes tramo2{0%{transform:translate(40px,190px)}37%{transform:translate(40px,120px)}100%{transform:translate(160px,120px)}}
+@keyframes tramo3{0%{transform:translate(160px,120px)}39%{transform:translate(160px,50px)}100%{transform:translate(270px,50px)}}
+@media(prefers-reduced-motion:reduce){.moto{animation:none!important}}
+</style></head><body>
+<div class="phone"><header><button class="logo" data-go="inicio"><svg viewBox="0 0 32 32" width="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#F59E0B"/><path d="M7 9h3l3 12h10l3-9H11M14 25h0M22 25h0" fill="none" stroke="#123326" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>SuperFácil</button></header>
+<p class="aviso">Prototipo académico. Los productos, supermercados y precios utilizados son datos simulados y no representan ofertas comerciales reales.</p>
+<main id="app"></main><nav id="nav"></nav><div id="toast" role="status"></div></div>
+<script>
+// DATOS 100 % SIMULADOS. Formato: emoji|nombre|marca|presentación|precio A|precio B|precio C ("-" = no disponible)
+const RAW = {
+"Alimentos":["🍚|Arroz|Don Campo|2 kg|2.60|2.45|2.75","🍝|Fideos|La Mesa|400 g|0.95|1.05|0.89","🫒|Aceite|Girasol Sol|1 L|2.90|3.15|2.80","🍬|Azúcar|Dulzura|1 kg|1.20|1.15|1.25","🐟|Atún|Mar Azul|180 g|1.55|1.40|-","🍞|Pan de molde|Hornero|500 g|1.90|2.05|1.85"],
+"Bebidas":["💧|Agua|Cristalina|6 L|1.80|1.70|1.95","🧃|Jugo de naranja|Frutal|1 L|1.60|1.75|1.55","🥤|Gaseosa|Burbuja|3 L|2.50|2.35|2.60","☕|Café molido|Loja Alta|400 g|4.80|5.10|4.65","🍵|Té en sobres|Hoja Viva|25 u|1.30|-|1.20"],
+"Lácteos":["🥛|Leche entera|La Pradera|1 L|1.00|0.95|1.05","🧀|Queso fresco|La Pradera|500 g|3.20|3.05|3.40","🍶|Yogur|Vaquita|1 kg|2.40|2.60|2.30","🧈|Mantequilla|Vaquita|250 g|2.10|1.98|2.20","🥚|Huevos|Granja Feliz|30 u|4.20|4.50|4.10"],
+"Limpieza":["🧺|Detergente|Brillo|2 kg|5.40|5.10|5.75","🧴|Lavavajillas|Brillo|750 ml|2.20|2.35|2.05","🧼|Cloro|Puro|2 L|1.50|1.35|1.60","🧻|Papel higiénico|Suave|12 rollos|4.90|5.20|4.70","🧽|Esponjas|Puro|3 u|0.90|0.85|-"],
+"Cuidado personal":["🧴|Champú|Sedal Andino|400 ml|3.80|3.60|4.10","🪥|Cepillo dental|Sonrisa|2 u|1.75|1.90|1.65","🦷|Pasta dental|Sonrisa|150 ml|2.15|2.00|2.25","🫧|Jabón de tocador|Suave|3 u|2.05|2.20|1.95"],
+"Frutas y verduras":["🍌|Banano|Del Valle|1 kg|0.90|0.80|1.00","🍎|Manzana|Del Valle|1 kg|2.30|2.50|2.20","🍅|Tomate|Huerta|1 kg|1.40|1.25|1.50","🧅|Cebolla|Huerta|1 kg|1.10|1.20|1.05","🥔|Papa|Sierra|2 kg|1.80|1.65|1.90","🥕|Zanahoria|Sierra|1 kg|0.85|-|0.80"]};
+const PRODUCTOS = Object.entries(RAW).flatMap(([cat,l])=>l.map(s=>({cat,s}))).map(({cat,s},id)=>{const [img,nombre,marca,pres,...p]=s.split("|");return{id,cat,img,nombre,marca,pres,precios:p.map(x=>x==="-"?null:+x)}});
+const TIENDAS=["Supermercado A","Supermercado B","Supermercado C"];
+const LUGARES={Pichincha:["Quito","Cayambe"],Guayas:["Guayaquil","Durán"],Azuay:["Cuenca","Gualaceo"],Manabí:["Manta","Portoviejo"],Loja:["Loja","Catamayo"]};
+const $=s=>document.querySelector(s), app=$("#app");
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const save=()=>{try{localStorage.setItem("sf_cart",JSON.stringify(cart));localStorage.setItem("sf_user",JSON.stringify(user))}catch{}};
+let cart=load("sf_cart",{}), user=load("sf_user",{nombre:"Usuario Demo",prov:"Pichincha",ciudad:"Quito",pref:"Ahorro máximo",comparaciones:0});
+let view="inicio", cat="Todos", q="", sel=0, timer;
+const $$=n=>"$"+n.toFixed(2), min=p=>Math.min(...p.precios.filter(x=>x!==null));
+const gap=p=>Math.max(...p.precios.filter(x=>x!==null))-min(p);
+const items=()=>Object.entries(cart).map(([id,n])=>({p:PRODUCTOS[id],n})).filter(i=>i.p);
+const NAV={inicio:"Inicio",catalogo:"Catálogo",comparar:"Comparar",carrito:"Carrito",canasta:"Canasta",pago:"Envío y pago",seguimiento:"Seguimiento",perfil:"Perfil",acerca:"Acerca de"};
+const btn=(txt,attr,c="")=>`<button class="${c}" ${attr}>${txt}</button>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+const opts=(l,v)=>l.map(x=>`<option ${x===v?"selected":""}>${x}</option>`).join("");
+const lugar=()=>`<div class="fila" style="justify-content:flex-start">📍<select data-set="prov" aria-label="Provincia">${opts(Object.keys(LUGARES),user.prov)}</select><select data-set="ciudad" aria-label="Ciudad">${opts(LUGARES[user.prov],user.ciudad)}</select></div>`;
+const card=p=>`<article class="card"><div class="img">${p.img}</div><h3>${p.nombre}</h3><small>${p.marca}, ${p.pres}</small><small>${p.cat}</small><div class="precio">${$$(min(p))}</div><small>Desde (demostrativo)</small><div class="fila">${btn("Agregar",`data-add="${p.id}"`,"primary")}${btn("Comparar",`data-cmp="${p.id}"`)}</div></article>`;
+const tabla=(h,r)=>`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r}</table></div>`;
+const celda=(v,m)=>v===null?"<td>No disponible</td>":`<td class="${v===m?"best":""}">${v===m?"✓ ":""}${$$(v)}</td>`;
+const barras=(vals,max)=>vals.map((v,i)=>v===null?"":`<div class="fila"><span>${TIENDAS[i]}</span><b>${$$(v)}</b></div><div class="track"><div class="bar" style="width:${v/max*100}%"></div></div>`).join("");
+
+function filtrados(){const n=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();return PRODUCTOS.filter(p=>(cat==="Todos"||p.cat===cat)&&n(p.nombre+" "+p.marca+" "+p.cat).includes(n(q)))}
+const lista=()=>filtrados().map(card).join("")||"<p>Sin resultados. Prueba otra palabra o la categoría «Todos».</p>";
+const chips=()=>`<div class="fila" style="justify-content:flex-start">${["Todos",...Object.keys(RAW)].map(c=>btn(c,`data-cat="${c}"`,c===cat?"primary":"")).join("")}</div>`;
+
+const V={
+inicio(){const d=[...PRODUCTOS].sort((a,b)=>gap(b)-gap(a)).slice(0,4),p=PRODUCTOS[16];
+return `<section class="hero"><div><h1>Compara precios y ahorra en tu compra</h1><p>Compara, ahorra y compra inteligentemente en ${esc(user.ciudad)}.</p><div class="fila" style="justify-content:flex-start"><input id="buscar" placeholder="Buscar un producto" aria-label="Buscar un producto">${btn("Buscar","data-buscar","primary")}</div></div><div class="ticket"><b>${p.img} ${p.nombre} ${p.pres}</b>${p.precios.map((v,i)=>`<div class="fila ${v===min(p)?"best":""}"><span>${TIENDAS[i]}</span><span>${$$(v)}</span></div>`).join("")}<p>Ahorras hasta <b>${$$(gap(p))}</b></p></div></section>
+<h2>Tu ubicación</h2>${lugar()}<h2>Categorías</h2>${chips()}
+<h2>Ahorro estimado</h2><div class="grid"><div class="card">En tu canasta<div class="precio">${$$(analisis().ahorro)}</div></div><div class="card">Productos en el carrito<div class="precio">${items().reduce((s,i)=>s+i.n,0)}</div></div><div class="card">Productos para comparar<div class="precio">${PRODUCTOS.length}</div></div></div>
+<h2>Destacados: mayor diferencia de precio</h2><div class="grid">${d.map(card).join("")}</div>`},
+catalogo:()=>`<h2>Catálogo</h2><p><input id="filtro" placeholder="Buscar por nombre, marca o categoría" aria-label="Buscar en el catálogo" value="${esc(q)}"></p>${chips()}<br><div class="grid" id="lista">${lista()}</div>`,
+comparar(){const p=PRODUCTOS[sel],m=min(p);return `<h2>Comparación por producto</h2><select id="prod" aria-label="Producto">${PRODUCTOS.map(x=>`<option value="${x.id}" ${x.id===sel?"selected":""}>${x.nombre}, ${x.pres}</option>`).join("")}</select> ${btn("Agregar al carrito",`data-add="${p.id}"`,"primary")}<p class="win">${p.img} Más económico: <b>${TIENDAS[p.precios.indexOf(m)]}</b> a ${$$(m)}. Ahorro potencial: <b>${$$(gap(p))}</b> por unidad.</p>${tabla(["Supermercado (ficticio)","Precio","Diferencia vs. mejor"],p.precios.map((v,i)=>`<tr><td>${TIENDAS[i]}</td>${celda(v,m)}<td>${v===null?"—":"+"+$$(v-m)}</td></tr>`).join(""))}<h2>Comparación visual</h2>${barras(p.precios,Math.max(...p.precios))}`},
+carrito(){const l=items();if(!l.length)return `<h2>Carrito</h2><p>Tu carrito está vacío.</p>${btn("Ver catálogo",'data-go="catalogo"',"primary")} ${btn("Cargar canasta de ejemplo","data-demo")}`;
+const t=l.reduce((s,i)=>s+min(i.p)*i.n,0);return `<h2>Carrito</h2>${tabla(["Producto","Cantidad","Mejor precio","Subtotal",""],l.map(({p,n})=>`<tr><td>${p.img} ${p.nombre}</td><td style="white-space:nowrap">${btn("−",`data-qty="${p.id}" data-d="-1" aria-label="Disminuir"`)} ${n} ${btn("+",`data-qty="${p.id}" data-d="1" aria-label="Aumentar"`)}</td><td>${$$(min(p))}</td><td>${$$(min(p)*n)}</td><td>${btn("Eliminar",`data-del="${p.id}"`)}</td></tr>`).join(""))}<h2>Total: ${$$(t)}</h2><p>Total comprando cada producto donde es más barato.</p>${btn("Comparar canasta completa",'data-go="canasta" data-count',"primary")} ${btn("Vaciar carrito","data-vaciar")} ${btn("Envío y pago",'data-go="pago"',"primary")}`},
+canasta(){const l=items();if(!l.length)return V.carrito();const a=analisis();
+return `<h2>Comparación de canasta completa</h2><div class="win">${a.win<0?"Ningún supermercado tiene todos tus productos, por eso no se declara un ganador. Revisa la tabla.":`🏆 <b>${TIENDAS[a.win]}</b> tiene el menor costo entre las canastas completas: <b>${$$(a.tot[a.win])}</b>. Ahorro estimado: <b>${$$(a.ahorro)}</b>.`}</div>
+<div class="grid" style="margin-top:1rem">${TIENDAS.map((t,i)=>`<div class="card ${i===a.win?"best":""}">${t}<div class="precio">${$$(a.tot[i])}</div>${a.faltan[i]?`⚠️ Incompleta: faltan ${a.faltan[i]} producto(s)`:`Canasta completa. Diferencia: +${$$(a.tot[i]-a.tot[a.win])}`}</div>`).join("")}</div>
+<h2>Por producto (precio × cantidad)</h2>${tabla(["Producto",...TIENDAS],l.map(({p,n})=>`<tr><td>${p.nombre} × ${n}</td>${p.precios.map(v=>celda(v===null?null:v*n,min(p)*n)).join("")}</tr>`).join(""))}
+<h2>Resumen visual</h2>${barras(a.tot.map((v,i)=>a.faltan[i]?null:v),Math.max(...a.tot,1))}<small>El gráfico solo incluye canastas completas.</small>`},
+perfil:()=>`<h2>Perfil y ubicación</h2><div class="card"><p><label>Nombre<br><input data-set="nombre" value="${esc(user.nombre)}"></label></p>${lugar()}<p><label>Preferencia<br><select data-set="pref">${opts(["Ahorro máximo","Una sola tienda","Productos frescos"],user.pref)}</select></label></p>${btn("Guardar perfil","data-guardar","primary")}</div><h2>Actividad (demostración)</h2><p>Canastas comparadas: ${user.comparaciones}. Productos distintos en el carrito: ${items().length}. La ubicación no cambia los precios simulados.</p>`,
+acerca:()=>`<h2>Acerca de SuperFácil</h2>`+[["Objetivo","Ayudar a comparar precios entre supermercados de Ecuador para decidir dónde comprar."],["Problema","Comparar precios tienda por tienda toma tiempo y dificulta saber dónde sale más económica la compra."],["Solución","Una aplicación que compara productos y canastas completas en un solo lugar (aquí, con datos simulados)."],["Beneficios","Ahorro de tiempo y dinero, decisiones informadas y control del presupuesto."],["Funciones","Catálogo, búsqueda, filtros, comparación por producto y por canasta, carrito guardado, perfil, usuarios, tarjetas de prueba, envío a domicilio, pago y seguimiento simulados."],["De 1.0 a 2.0","2.0 es una versión nueva e independiente: funciona sin servidor ni internet, no se recarga sola, compara la canasta completa, señala productos no disponibles y se adapta al celular."]].map(([h,t])=>`<div class="card" style="margin-bottom:.8rem"><h3>${h}</h3><p>${t}</p></div>`).join("")
+};
+function analisis(){const l=items(),tot=[0,0,0],faltan=[0,0,0];l.forEach(({p,n})=>p.precios.forEach((v,i)=>v===null?faltan[i]++:tot[i]+=v*n));
+const ok=l.length?[0,1,2].filter(i=>!faltan[i]).sort((a,b)=>tot[a]-tot[b]):[];const win=ok.length?ok[0]:-1;
+return{tot,faltan,win,ahorro:ok.length>1?tot[ok.at(-1)]-tot[win]:0}}
+const TABS=[["inicio","🏠","Inicio"],["catalogo","🔍","Catálogo"],["carrito","🛒","Carrito"],["seguimiento","🚚","Pedido"],["mas","☰","Más"]];
+V.mas=()=>`<h2>Más opciones</h2><div class="menu">${["comparar","canasta","pago","perfil","acerca"].map(k=>btn(NAV[k],`data-go="${k}"`)).join("")}</div>`;
+function render(){const n=items().reduce((s,i)=>s+i.n,0);$("#nav").innerHTML=TABS.map(([k,i,t])=>btn(`<span>${i}</span>${t}${k==="carrito"?` (${n})`:""}`,`data-go="${k}"`,k===view||(k==="mas"&&!TABS.some(x=>x[0]===view))?"on":"")).join("");app.innerHTML=V[view]()}
+function toast(m){const t=$("#toast");t.textContent=m;t.className="show";clearTimeout(timer);timer=setTimeout(()=>t.className="",1800)}
+function go(v){view=v;render();app.scrollTop=0}
+function buscar(){q=$("#buscar").value;cat="Todos";go("catalogo")}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if("count" in d){user.comparaciones++;save()}
+if(d.go)return go(d.go);
+if("buscar" in d)return buscar();
+if(d.cat){cat=d.cat;q="";return view==="catalogo"?render():go("catalogo")}
+if(d.cmp){sel=+d.cmp;return go("comparar")}
+if(d.add){cart[d.add]=(cart[d.add]||0)+1;toast("Producto agregado al carrito")}
+if(d.qty){cart[d.qty]=Math.max(1,cart[d.qty]+ +d.d);toast("Cantidad actualizada")}
+if(d.del){delete cart[d.del];toast("Producto eliminado")}
+if("vaciar" in d){cart={};toast("Carrito vaciado")}
+if("demo" in d){cart={0:1,11:4,15:1,19:1,25:2};toast("Canasta de ejemplo cargada")}
+if("pagar" in d)pagar();if(d.acc)accion(d.acc);
+if("guardar" in d)toast("Perfil guardado");
+save();render()});
+document.addEventListener("input",e=>{if(e.target.id==="filtro"){q=e.target.value;$("#lista").innerHTML=lista()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="buscar")buscar()});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="prod"){sel=+t.value;return render()}const k=t.dataset.set;if(!k)return;user[k]=t.value;if(k==="prov")user.ciudad=LUGARES[t.value][0];save();render()});
+const ENVIO=2.5, ETAPAS=["Pedido confirmado","Preparando productos","En camino","Entregado"];
+const env={modo:"crear",nom:"",mail:"",clave:"",dir:"",ref:"",tel:"",tienda:"",metodo:"Efectivo al recibir",tit:"",num:"",exp:"",tarjeta:"0"};
+let db=load("sf_cuentas",{u:{},s:null});
+const yo=()=>db.u[db.s], guardarDb=()=>{try{localStorage.setItem("sf_cuentas",JSON.stringify(db))}catch{}};
+const hash=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+const campo=(k,t,tipo="text")=>`<p><label>${t}<br><input type="${tipo}" data-env="${k}" value="${esc(env[k])}" style="width:100%"></label></p>`;
+function acceso(){if(yo())return `<div class="card fila"><span>👤 Sesión de <b>${esc(yo().nom)}</b></span>${btn("Cerrar sesión",'data-acc="salir"')}</div>`;
+const c=env.modo==="crear";return `<div class="card"><div class="fila" style="justify-content:flex-start">${btn("Crear usuario",'data-acc="crear"',c?"primary":"")}${btn("Iniciar sesión",'data-acc="entrar"',c?"":"primary")}</div>${c?campo("nom","Nombre"):""}${campo("mail","Correo ficticio","email")}${campo("clave","Contraseña de prueba (mínimo 4)","password")}<p><small>Demo local: no uses una contraseña real.</small></p>${btn(c?"Registrar usuario":"Entrar",'data-acc="enviar"',"primary")}</div>`}
+function tarjetas(){const t=yo().tarjetas;return `${t.length?`<select data-env="tarjeta" aria-label="Tarjeta">${t.map((x,i)=>`<option value="${i}" ${i==env.tarjeta?"selected":""}>•••• ${x.fin} (${esc(x.tit)})</option>`).join("")}</select> ${btn("Eliminar tarjeta",'data-acc="borrar"')}`:"<p>Aún no tienes tarjetas.</p>"}
+<h4>Agregar tarjeta de prueba</h4><p><small>Solo se aceptan números ficticios que empiezan con 0000.</small></p>${campo("tit","Titular")}${campo("num","Número (16 dígitos)")}${campo("exp","Vence (MM/AA)")}${btn("Usar datos de ejemplo",'data-acc="ejemplo"')} ${btn("Agregar tarjeta",'data-acc="tarjeta"',"primary")}`}
+V.pago=()=>{const l=items(),a=analisis(),h="<h2>Envío a domicilio y pago</h2>";
+if(!l.length)return h+acceso()+`<p>Agrega productos al carrito para hacer un pedido.</p>${btn("Ver catálogo",'data-go="catalogo"',"primary")}`;
+if(!yo())return h+"<p>Crea un usuario o inicia sesión para pagar.</p>"+acceso();
+const ok=[0,1,2].filter(i=>!a.faltan[i]);if(!ok.length)return h+`<p>Ningún supermercado tiene todos tus productos.</p>${btn("Revisar canasta",'data-go="canasta"',"primary")}`;
+if(env.tienda===""||!ok.includes(+env.tienda))env.tienda=a.win;const sub=a.tot[env.tienda];
+return h+acceso()+`<div class="card"><h3>1. Dirección de entrega</h3>${lugar()}${campo("dir","Dirección ficticia")}${campo("ref","Referencia (opcional)")}${campo("tel","Teléfono (7 a 10 dígitos)")}
+<h3>2. Supermercado</h3><select data-env="tienda" aria-label="Supermercado">${ok.map(i=>`<option value="${i}" ${i==env.tienda?"selected":""}>${TIENDAS[i]}: ${$$(a.tot[i])}</option>`).join("")}</select>
+<h3>3. Método de pago</h3><select data-env="metodo" aria-label="Método de pago">${opts(["Efectivo al recibir","Tarjeta de prueba","Transferencia simulada"],env.metodo)}</select>${env.metodo==="Tarjeta de prueba"?tarjetas():""}
+<h3>Resumen</h3><p>Productos: ${$$(sub)}<br>Envío (simulado): ${$$(ENVIO)}</p><div class="precio">Total: ${$$(sub+ENVIO)}</div>${btn("Pagar pedido simulado","data-pagar","primary")}</div>`};
+const mapa=o=>`<div class="card" style="margin-top:1rem"><h3 style="margin:0 0 .5rem">Recorrido del delivery</h3><svg viewBox="0 0 320 230" width="100%" role="img" aria-label="Mapa ilustrativo del recorrido del supermercado al domicilio"><rect width="320" height="230" rx="12" fill="#e8efe9"/><path d="M0 190H320M0 120H320M0 50H320M40 0V230M160 0V230M270 0V230" stroke="#fff" stroke-width="16"/><path d="M40 190V120H160V50H270" fill="none" stroke="#94a3b8" stroke-width="5" stroke-dasharray="8 6"/>${o.etapa>1?`<path d="M40 190V120H160${o.etapa>2?"V50H270":""}" fill="none" stroke="#15803D" stroke-width="5"/>`:""}<g font-size="24" text-anchor="middle"><text x="40" y="218">🏪</text><text x="270" y="35">🏠</text><g class="moto e${o.etapa}"><circle r="17" fill="#F59E0B"/><text y="8">🛵</text></g></g></svg><small>${["El repartidor espera en el supermercado.","Preparando tu pedido en el supermercado.","El repartidor va a mitad de camino.","El repartidor llegó a tu domicilio."][o.etapa]} Mapa ilustrativo, sin GPS.</small></div>`;
+V.seguimiento=()=>{const o=yo()&&yo().pedido,h="<h2>Seguimiento del pedido</h2>";
+if(!o)return h+`<p>${yo()?"Aún no tienes pedidos.":"Inicia sesión para ver tu pedido."}</p>${btn("Ir a Envío y pago",'data-go="pago"',"primary")}`;
+return h+`<div class="win">Pedido <b>${o.num}</b>: ${ETAPAS[o.etapa]}<br><small>${o.tienda}, entrega en ${esc(o.dir)}, ${esc(o.ciudad)}. Total ${$$(o.total)} (${o.metodo}).</small></div>${mapa(o)}
+<div class="track" style="margin-top:1rem"><div class="bar" style="width:${(o.etapa+1)*25}%"></div></div>${ETAPAS.map((e,i)=>`<div class="card ${i===o.etapa?"best":""}">${i<=o.etapa?"✅":"⚪"} ${e}</div>`).join("")}
+<h3>Productos</h3><ul>${o.prods.map(x=>`<li>${x}</li>`).join("")}</ul>${o.etapa<3?btn("Actualizar seguimiento",'data-acc="avanzar"',"primary"):"<p>🎉 Pedido entregado (simulación).</p>"}<p><small>El avance es manual y simulado: no hay repartidor ni envío real.</small></p>`};
+const perfilBase=V.perfil;V.perfil=()=>"<h2>Cuenta</h2>"+acceso()+perfilBase();
+function accion(x){const u=yo();
+if(x==="crear"||x==="entrar")env.modo=x;
+else if(x==="salir"){db.s=null;env.dir=env.ref=env.tel=""}
+else if(x==="enviar"){const m=env.mail.trim().toLowerCase(),c=env.modo==="crear";
+if(!/^\S+@\S+\.\S+$/.test(m)||env.clave.length<4||(c&&!env.nom.trim()))return toast("Completa los datos: correo válido y contraseña de 4 o más");
+if(c){if(db.u[m])return toast("Ese correo ya está registrado");db.u[m]={nom:env.nom.trim(),clave:hash(env.clave),tarjetas:[]}}
+else if(!db.u[m]||db.u[m].clave!==hash(env.clave))return toast("Correo o contraseña incorrectos");
+db.s=m;user.nombre=db.u[m].nom;env.clave="";env.tarjeta="0";toast(c?"Usuario creado":"Sesión iniciada")}
+else if(x==="ejemplo"){env.tit=u.nom;env.num="0000 0000 0000 1234";env.exp="12/30"}
+else if(x==="tarjeta"){const n=env.num.replace(/\s/g,"");if(!env.tit.trim()||!/^0000\d{12}$/.test(n)||!/^(0[1-9]|1[0-2])\/(2[7-9]|[3-9]\d)$/.test(env.exp))return toast("Usa un número que empiece con 0000 y una fecha válida");
+u.tarjetas.push({tit:env.tit.trim(),fin:n.slice(-4)});env.tarjeta=String(u.tarjetas.length-1);env.tit=env.num=env.exp="";toast("Tarjeta agregada")}
+else if(x==="borrar"){u.tarjetas.splice(+env.tarjeta,1);env.tarjeta="0";toast("Tarjeta eliminada")}
+else if(x==="avanzar"){u.pedido.etapa++;toast("Seguimiento actualizado")}
+guardarDb()}
+function pagar(){const u=yo(),card=env.metodo==="Tarjeta de prueba",t=card&&u.tarjetas[env.tarjeta];
+if(!env.dir.trim()||!/^\d{7,10}$/.test(env.tel.trim()))return toast("Completa la dirección y un teléfono válido");
+if(card&&!t)return toast("Agrega una tarjeta de prueba");
+u.pedido={num:"SF-"+String(Date.now()).slice(-5),etapa:0,tienda:TIENDAS[env.tienda],dir:env.dir.trim(),ciudad:user.ciudad,total:analisis().tot[env.tienda]+ENVIO,metodo:card?"Tarjeta •••• "+t.fin:env.metodo,prods:items().map(({p,n})=>`${p.nombre} × ${n}`)};
+cart={};view="seguimiento";guardarDb();toast("Pago simulado confirmado")}
+document.addEventListener("input",e=>{const k=e.target.dataset.env;if(k)env[k]=e.target.value});
+document.addEventListener("change",e=>{const k=e.target.dataset.env;if(["tienda","metodo","tarjeta"].includes(k)){env[k]=e.target.value;render()}});
+render();
+</script></body></html>
